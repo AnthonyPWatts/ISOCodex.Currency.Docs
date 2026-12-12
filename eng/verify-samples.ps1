@@ -96,6 +96,21 @@ foreach ($project in Get-ChildItem (Join-Path $repoRoot 'samples') -Recurse -Fil
                     $quote = Invoke-RestMethod "$uri/quotes" -Method Post -ContentType 'application/json' -Body ($request | ConvertTo-Json -Depth 5)
                     $invalid = Invoke-WebRequest "$uri/currencies/bad-code" -SkipHttpErrorCheck
                     if ([decimal]$quote.total.amount -ne [decimal]35.36 -or $invalid.StatusCode -ne 400) { throw 'Pricing API quote or invalid-input response failed.' }
+
+                    $invalidQuotes = [ordered]@{
+                        MissingItems = '{"currency":"GBP"}'
+                        NullItems = '{"currency":"GBP","items":null}'
+                        EmptyItems = '{"currency":"GBP","items":[]}'
+                        NullLine = '{"currency":"GBP","items":[null]}'
+                        ExcessPrecision = '{"currency":"GBP","items":[{"sku":"BOOK","unitPrice":1.111,"quantity":1}]}'
+                        Overflow = '{"currency":"GBP","items":[{"sku":"BOOK","unitPrice":79228162514264337593543950335,"quantity":2}]}'
+                    }
+                    foreach ($case in $invalidQuotes.GetEnumerator()) {
+                        $response = Invoke-WebRequest "$uri/quotes" -Method Post -ContentType 'application/json' -Body $case.Value -SkipHttpErrorCheck
+                        if ($response.StatusCode -ne 400 -or [string]::IsNullOrWhiteSpace(($response.Content | ConvertFrom-Json).error)) {
+                            throw "Expected HTTP 400 and a JSON error for $($case.Key), got HTTP $($response.StatusCode)."
+                        }
+                    }
                 }
                 default { throw "Add an HTTP smoke check for $name." }
             }

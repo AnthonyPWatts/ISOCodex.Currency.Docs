@@ -1,4 +1,4 @@
-@host = http://localhost:5000
+@host = http://localhost:5003
 
 GET {{host}}/currencies/GBP
 
@@ -30,3 +30,10 @@ Content-Type: application/json
     { "sku": "COFFEE", "unitPrice": 4.95, "quantity": 3 }
   ]
 }
+
+### Missing items returns HTTP 400
+
+POST {{host}}/quotes
+Content-Type: application/json
+
+{ "currency": "GBP" }

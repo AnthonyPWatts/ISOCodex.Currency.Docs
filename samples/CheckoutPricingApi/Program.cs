@@ -36,7 +36,7 @@ app.MapPost("/quotes", (QuoteRequest request) =>
             return Results.BadRequest(new ErrorResponse($"'{request.Currency}' is not a registered currency code."));
         }
 
-        if (request.Items.Count == 0)
+        if (request.Items is not { Count: > 0 })
         {
             return Results.BadRequest(new ErrorResponse("At least one line item is required."));
         }
@@ -47,6 +47,11 @@ app.MapPost("/quotes", (QuoteRequest request) =>
 
         foreach (var item in request.Items)
         {
+            if (item is null)
+            {
+                return Results.BadRequest(new ErrorResponse("Line items cannot be null."));
+            }
+
             if (item.Quantity <= 0)
             {
                 return Results.BadRequest(new ErrorResponse($"Item '{item.Sku}' must have a positive quantity."));
@@ -63,7 +68,11 @@ app.MapPost("/quotes", (QuoteRequest request) =>
 
         return Results.Ok(new QuoteResponse(request.Currency.ToUpperInvariant(), lines, ToDto(subtotal), request.TaxRate, ToDto(tax), ToDto(total)));
     }
-    catch (Exception ex) when (ex is ArgumentException or ArgumentOutOfRangeException or InvalidOperationException or DivideByZeroException)
+    catch (OverflowException)
+    {
+        return Results.BadRequest(new ErrorResponse("The quote exceeds the supported decimal range."));
+    }
+    catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or DivideByZeroException)
     {
         return Results.BadRequest(new ErrorResponse(ex.Message));
     }
@@ -87,7 +96,7 @@ static MoneyDto ToDto(Money money)
     return new MoneyDto(money.Amount, money.Currency.Code);
 }
 
-internal sealed record QuoteRequest(string Currency, decimal TaxRate, string? Rounding, List<QuoteLineRequest> Items);
+internal sealed record QuoteRequest(string Currency, decimal TaxRate, string? Rounding, List<QuoteLineRequest?>? Items);
 
 internal sealed record QuoteLineRequest(string Sku, decimal UnitPrice, int Quantity);
 
