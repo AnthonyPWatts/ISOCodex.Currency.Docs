@@ -18,10 +18,10 @@ dotnet run --project samples/CheckoutPricingApi --no-launch-profile --urls http:
 
 ## Install
 
-Current release: **1.1.1**. [View on NuGet](https://www.nuget.org/packages/ISOCodex.Currency/1.1.1).
+[View the latest stable release on NuGet](https://www.nuget.org/packages/ISOCodex.Currency).
 
 ```powershell
-dotnet add package ISOCodex.Currency --version 1.1.1
+dotnet add package ISOCodex.Currency
 ```
 
 ## What it provides

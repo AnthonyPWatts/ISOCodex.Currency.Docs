@@ -7,7 +7,7 @@ Entity Framework Core integration helpers for `ISOCodex.Currency`.
 ## Install
 
 ```bash
-dotnet add package ISOCodex.Currency.EntityFrameworkCore --version 1.1.1
+dotnet add package ISOCodex.Currency.EntityFrameworkCore
 ```
 
 This package targets `net10.0` and references `Microsoft.EntityFrameworkCore.Relational`.
