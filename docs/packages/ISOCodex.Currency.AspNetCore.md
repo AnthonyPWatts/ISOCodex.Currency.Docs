@@ -57,4 +57,4 @@ return result.Succeeded
     : Results.ValidationProblem(result.ToValidationProblemDictionary("amount"));
 ```
 
-The helpers preserve the stable failure reason in `ValidationProblemDetails.Extensions["reason"]`.
+`ToValidationProblemDictionary("amount")` supplies field errors to the Minimal API above. In an MVC controller, use `ValidationProblem(result.ToValidationProblemDetails("amount"))` to include the stable failure reason in `ValidationProblemDetails.Extensions["reason"]`.
