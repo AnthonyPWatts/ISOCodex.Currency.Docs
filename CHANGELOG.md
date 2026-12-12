@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 (unreleased)
+
+- Refreshed SIX List One (17 September 2026) and Unicode CLDR 49. PKR cash uses whole rupees. Its standard minor unit remains two decimal places.
+- Updated System.Text.Json and EF Core to 10.0.16 and Dapper to 2.1.100. Retained the existing package targets.
+
 ## 1.1.1 - 2026-09-19
 
 - Updated NuGet project and package README links to the public documentation repository.
