@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.2 (unreleased)
+## 1.1.2 - 2026-12-12
 
 - Use .NET 10 for ASP.NET Core applications. The adapter retains its `net9.0` asset for compatibility. Microsoft support for .NET 9 ended on [10 November 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core).
 - Refreshed SIX List One (17 September 2026) and Unicode CLDR 49. PKR cash uses whole rupees. Its standard minor unit remains two decimal places.
