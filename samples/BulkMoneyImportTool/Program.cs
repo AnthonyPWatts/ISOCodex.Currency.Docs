@@ -72,7 +72,11 @@ static ImportResult ProcessRow(string[] row, ICurrencyRegistry registry, ICurren
 
         return new ImportResult(reference, status, money.Amount, money.Currency.Code, money.ToMinorUnits(), note);
     }
-    catch (Exception ex) when (ex is ArgumentException or ArgumentOutOfRangeException or InvalidOperationException)
+    catch (OverflowException)
+    {
+        return ImportResult.Rejected(reference, amountText, currencyText, "Amount exceeds the supported range for rounding or conversion to minor units.");
+    }
+    catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
     {
         return ImportResult.Rejected(reference, amountText, currencyText, ex.Message);
     }
@@ -141,7 +145,7 @@ static IEnumerable<string> ToSummary(IReadOnlyCollection<ImportResult> results)
 
 static string Escape(string value)
 {
-    return value.Contains(',') || value.Contains('"')
+    return value.IndexOfAny([',', '"', '\r', '\n']) >= 0
         ? $"\"{value.Replace("\"", "\"\"")}\""
         : value;
 }

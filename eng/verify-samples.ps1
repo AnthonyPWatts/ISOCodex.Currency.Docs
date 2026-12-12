@@ -44,9 +44,23 @@ foreach ($project in Get-ChildItem (Join-Path $repoRoot 'samples') -Recurse -Fil
         $output = & $dotnet $dll
         if ($LASTEXITCODE -ne 0) { throw "$name failed." }
         $output | Set-Content (Join-Path $logs "$name.log")
-        if ($name -like 'Bulk*') {
+        if ($name -eq 'BulkMoneyImportTool') {
             $result = Join-Path $project.DirectoryName 'bin/Release/net10.0/Output/import-results.csv'
-            if (-not (Test-Path $result) -or @(Import-Csv $result).Count -eq 0) { throw "$name produced no import results." }
+            $rows = @(Import-Csv -LiteralPath $result)
+            $sourceRows = @(Import-Csv -LiteralPath (Join-Path $project.DirectoryName 'SampleData/money-import.csv'))
+            if ($rows.Count -ne $sourceRows.Count -or ($rows.Reference -join ',') -ne ($sourceRows.Reference -join ',')) {
+                throw 'Expected one CSV result per input row in the original order.'
+            }
+            $byReference = @{}
+            foreach ($row in $rows) { $byReference[$row.Reference] = $row }
+            if ($byReference['INV-1008'].Status -ne 'Rejected' -or $byReference['INV-1008'].Note -notlike '*19.999*') {
+                throw 'The import did not preserve the precision rejection.'
+            }
+            if ($byReference['INV-1009'].MinorUnits -ne '9223372036854775807' -or
+                $byReference['INV-1010'].Status -ne 'Rejected' -or $byReference['INV-1010'].Note -notlike '*minor units*' -or
+                $byReference['INV-1011'].Status -ne 'Accepted' -or $byReference['INV-1011'].MinorUnits -ne '345') {
+                throw 'Expected exact minor units at the limit, a rejected overflow and a successful following row.'
+            }
         } elseif ($name -eq 'CountryLookup.Console' -and ($output -join "`n") -notmatch 'GB / GBR / 826') {
             throw 'Country lookup did not return the expected GB identity.'
         } elseif ($name -eq 'CsvImport.Validation' -and ($output -join "`n") -notmatch 'Row-level errors') {
