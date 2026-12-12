@@ -1,15 +1,17 @@
 # Package compatibility
 
-The current coordinated versions are Countries **1.1.1**, Addressing **2.1.1** and Currency **1.1.1**. These documentation and metadata patches preserve the targets and public APIs introduced by the 1.1.0 / 2.1.0 compatibility release.
+The September 2026 coordinated versions were Countries **1.1.1**, Addressing **2.1.1** and Currency **1.1.1**. These documentation and metadata patches preserve the targets and public APIs introduced by the 1.1.0 / 2.1.0 compatibility release.
 
 | Packages | Supported applications |
 | --- | --- |
 | Countries | .NET Framework 4.7.2+ and modern .NET; includes Standard 2.0 and .NET 8 assets |
-| Addressing core and all 11 country packs | .NET Framework 4.7.2+ and modern .NET through Standard 2.0 |
+| Addressing core and country packs | .NET Framework 4.7.2+ and modern .NET through Standard 2.0 |
 | Currency core, Addressing/Countries bridges, Dapper, exchange abstractions, both JSON adapters and validation | .NET Framework 4.7.2+ and modern .NET through Standard 2.0 |
-| Currency.AspNetCore | .NET 9+; does not support classic ASP.NET |
+| Currency.AspNetCore | Use .NET 10 with the `net9.0` asset. Classic ASP.NET is unsupported. |
 | Currency.EntityFrameworkCore | .NET 10 / EF Core 10; does not support EF6 |
 | Currency.Analyzers | Roslyn 5.3+ compiler host, independently of the application target |
+
+Microsoft support for .NET 9 ended on [10 November 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core). The .NET 9 tests check backwards compatibility.
 
 Framework executables should enable `AutoGenerateBindingRedirects` and `GenerateBindingRedirectsOutputType`.
 

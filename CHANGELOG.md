@@ -2,6 +2,7 @@
 
 ## 1.1.2 (unreleased)
 
+- Use .NET 10 for ASP.NET Core applications. The adapter retains its `net9.0` asset for compatibility. Microsoft support for .NET 9 ended on [10 November 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core).
 - Refreshed SIX List One (17 September 2026) and Unicode CLDR 49. PKR cash uses whole rupees. Its standard minor unit remains two decimal places.
 - Updated System.Text.Json and EF Core to 10.0.16 and Dapper to 2.1.100. Retained the existing package targets.
 

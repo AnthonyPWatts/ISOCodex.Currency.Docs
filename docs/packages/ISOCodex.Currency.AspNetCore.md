@@ -1,16 +1,16 @@
 # ISOCodex.Currency.AspNetCore
 
-This adapter requires .NET 9 or later and ASP.NET Core. It retains its `net9.0` asset, also exercised by a .NET 10 packed-package consumer. It does not support classic .NET Framework or classic ASP.NET.
+Use .NET 10 for ASP.NET Core applications. Microsoft support for .NET 9 ended on [10 November 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core). The adapter retains its `net9.0` asset and uses the ASP.NET Core shared framework. It does not support classic .NET Framework or classic ASP.NET.
 
 ASP.NET Core integration helpers for `ISOCodex.Currency`.
 
 ## Install
 
 ```bash
-dotnet add package ISOCodex.Currency.AspNetCore --version 1.1.1
+dotnet add package ISOCodex.Currency.AspNetCore
 ```
 
-This package targets `net9.0` and uses the ASP.NET Core shared framework.
+A .NET 10 application selects the `net9.0` assembly at compile time and at runtime. HTTP tests against the packaged adapter cover MVC binding, Minimal APIs and validation errors.
 
 ## Register
 
